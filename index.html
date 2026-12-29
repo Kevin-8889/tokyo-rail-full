@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>東京電車運轉士 完全版</title>
+<meta name="claude:search" content="A 3D browser train-driving simulator in Traditional Chinese covering the Tokyo rail network: all 13 subway lines, the JR Yamanote, Chuo, Keihin-Tohoku, Saikyo, Keiyo and other commuter lines, the major private railways, and 16 through-service routes that run across several companies. Pick a line on a colour-coded network map, then drive with the mouse or by touch: one power and brake lever, doors, signals, level crossings and exact stops at each platform.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14181b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<main id="menu">
+  <section id="mapw"><canvas id="map" aria-label="東京鐵路路線圖"></canvas>
+    <header><h1>東京電車運轉士</h1><p id="count"></p></header>
+    <nav id="cos" aria-label="鐵路公司"></nav>
+    <div id="hint"></div>
+  </section>
+  <section id="panel">
+    <div id="pv"><b id="pvN"></b><span id="pvS"></span></div>
+    <div id="lines" aria-label="路線"></div>
+    <div class="od"><label>起站<select id="fFrom"></select></label><button id="swap" aria-label="對調起訖站">⇄</button><label>迄站<select id="fTo"></select></label></div>
+    <div id="oSvc" class="seg"></div>
+    <p id="info"></p>
+    <div class="opt"><div id="oLv" class="seg"></div><div id="oTime" class="seg"></div><div id="oWx" class="seg"></div><div id="oEvt" class="seg"></div><div id="oQ" class="seg"></div></div>
+    <p id="lvd"></p>
+    <div class="go"><button id="go">出發</button><button id="how">操作說明</button></div>
+    <small>非官方同好作品，與各鐵路公司無關。車站位置與線形取自 <a href="https://github.com/nagix/mini-tokyo-3d">Mini Tokyo 3D</a>（MIT）。速限、坡度、高架與平交道位置、時刻為遊戲設定，並非實際資料。</small>
+  </section>
+</main>
+<div id="stage"><canvas id="gl"></canvas><svg id="cab" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V500H0ZM40 24Q26 24 26 38V500H676V38Q676 24 662 24ZM722 24Q710 24 710 38V500H976V38Q976 24 964 24Z" fill="#1b2022" fill-rule="evenodd"/><path d="M26 500V38Q26 24 40 24H662Q676 24 676 38V500M710 500V38Q710 24 722 24H964Q976 24 976 38V500" fill="none" stroke="#070909" stroke-width="5"/><path d="M693 30V500" stroke="#343c3f" stroke-width="4"/><path d="M150 26L30 300V90ZM240 26L80 500H120L290 26Z" fill="#fff" opacity=".03"/></svg></div>
+<div id="flash"></div>
+<div id="hud">
+  <div id="plate"><small id="hTop"></small><b id="hN"></b><i id="hR"></i><u></u></div>
+  <div id="ro"><b id="hD"></b><span id="hLim"></span><span id="hLate"></span></div>
+  <div id="tools"><button data-a="view">視角</button><button data-a="speed" id="bSp">1 倍速</button><button data-a="auto" id="bAu">自動</button><button data-a="sound">聲音</button><button data-a="full" id="bFu">全螢幕</button><button data-a="pause">暫停</button></div>
+  <button id="cue"></button><div id="msg" role="status"></div><div id="sub"></div>
+</div>
+<div id="desk">
+  <div id="staff" lang="ja"></div>
+  <canvas id="meter" aria-label="速度表與軔缸壓力表"></canvas>
+  <canvas id="graph" aria-label="前方速限與停車位置"></canvas>
+  <div id="btns"><button data-a="open" id="bO">開門</button><button data-a="close" id="bC">關門</button><button data-a="horn">鳴笛</button><button data-a="eb" id="bE">緊急煞車</button></div>
+  <div id="lev" role="slider" tabindex="0" aria-label="主控制把手" aria-valuemin="-9" aria-valuemax="5" aria-valuenow="-7"></div>
+</div>
+<div id="card"></div><dialog id="dlg"></dialog>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script src="three.min.js"></script>
+<script src="raildata.js"></script>
+<script src="lines.js"></script>
+<script src="sim.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

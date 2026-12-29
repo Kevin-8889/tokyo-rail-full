@@ -1,0 +1,5 @@
+{
+  "name": "東京電車運轉士 完全版", "short_name": "電車運轉士", "lang": "zh-Hant", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "any",
+  "background_color": "#ffffff", "theme_color": "#14181b",
+  "icons": [ { "src": "icon192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" } ]
+}

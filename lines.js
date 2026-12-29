@@ -83,6 +83,7 @@ const LM = {
 'JR-East.JobanLocal':{co:'jre',lv:'jobanL',v:90,atc:1,def:'v',el:'松戸~取手:c',rv:{'金町-松戸':[.55,380],'天王台-取手':[.62,900]}},
 'JR-East.Musashino':{co:'jre',lv:'musashi',v:100,def:'v',rv:{'北朝霞-西浦和':[.6,900],'三郷-南流山':[.5,420]}},
 'JR-East.Nambu':{co:'jre',lv:'nambu',v:90,def:'g',el:'武蔵小杉~武蔵新城:v 矢野口~府中本町:v',rv:{'南多摩-府中本町':[.5,420]}},
+'JR-East.NambuBranch':{co:'jre',lv:'nambu',v:70,def:'g'},
 'JR-East.Yokohama':{co:'jre',lv:'yokoh',v:95,atc:1,def:'g',el:'新横浜~新横浜:v 八王子みなみ野~片倉:c'},
 'JR-East.Tokaido':{co:'jre',lv:'shonan',v:110,def:'c',el:'東京~新橋:v 藤沢~二宮:g 鴨宮~鴨宮:g 早川~熱海:c',sea:'早川~真鶴:L',rv:{'品川-川崎':[.86,380],'茅ケ崎-平塚':[.72,640],'鴨宮-小田原':[.55,400]},mt:{'東京-新橋':0,'根府川-真鶴':.35,'真鶴-湯河原':.4,'湯河原-熱海':.6}},
 'JR-East.Utsunomiya':{co:'jre',lv:'shonan',v:100,def:'g',el:'東京~大宮:c',rv:{'赤羽-浦和':[.12,420],'栗橋-古河':[.35,680],'氏家-宝積寺':[.5,400]}},
